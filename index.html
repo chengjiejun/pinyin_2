@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>拼音小游戏</title>
+
+    <!-- ===== PWA 配置 ===== -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- ===== 样式 ===== -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ===== 开始界面 ===== -->
+        <div id="startPage">
+            <!-- 左上角：熟悉键盘按钮 -->
+            <button class="keyboard-practice-btn" id="keyboardPracticeBtn">⌨️ 熟悉键盘</button>
+
+            <button class="settings-btn" id="settingsToggleBtn" title="设置">⚙️</button>
+            <h1>📚 拼音小游戏</h1>
+            <p>选择一种模式，开始挑战吧！</p>
+            <button class="start-btn words" data-mode="words">📝 词语练习</button>
+            <button class="start-btn sentences" data-mode="sentences">📖 句子练习</button>
+            <button class="start-btn articles" data-mode="articles">📄 文章练习</button>
+            <button class="start-btn letters" data-mode="letters">🔤 字母练习</button>
+            <button class="start-btn tutorial" id="tutorialBtn">📖 玩法教程</button>
+        </div>
+
+        <!-- ===== 游戏界面 ===== -->
+        <div id="gamePage">
+            <button class="settings-btn" id="settingsToggleBtnGame" title="设置">⚙️</button>
+            <div class="mode-title" id="modeTitle">词语练习 (5个一组)</div>
+            <div id="charGrid" class="char-grid"></div>
+            <div class="btn-group" id="btnGroup"></div>
+        </div>
+    </div>
+
+    <!-- ===== 设置弹窗 ===== -->
+    <div class="settings-overlay" id="settingsOverlay">
+        <div class="settings-modal">
+            <h2>⚙️ 设置</h2>
+            <p style="color:#555; font-size:14px; margin-bottom:16px;">键盘设置</p>
+            <div class="btn-group">
+                <button class="btn btn-on" id="enableKeyboardBtn">📱 开启手机键盘</button>
+                <button class="btn btn-off" id="disableKeyboardBtn">⌨️ 关闭手机键盘</button>
+            </div>
+            <hr style="border:0; border-top:1px solid #eee; margin:16px 0;">
+            <p style="color:#555; font-size:14px; margin-bottom:16px;">音乐控制</p>
+            <div class="btn-group">
+                <button class="btn btn-music-on" id="enableMusicBtn">🔊 开启音乐</button>
+                <button class="btn btn-music-off" id="disableMusicBtn">🔇 关闭音乐</button>
+            </div>
+            <button class="btn-close" id="closeSettingsBtn">关闭</button>
+        </div>
+    </div>
+
+    <!-- ===== 教程弹窗 ===== -->
+    <div class="tutorial-overlay" id="tutorialOverlay">
+        <div class="tutorial-modal">
+            <h2>📖 玩法教程</h2>
+            <p style="text-align:center; color:#888; margin-bottom:12px;">四种练习模式，轻松掌握拼音和字母！</p>
+
+            <h3>📝 词语练习</h3>
+            <p>系统随机抽取 <strong>5 个词语</strong>（含常见汉字）。你需要为每个汉字输入正确的 <strong>拼音</strong>（不带声调）。每输入完一个词语后，点击 <strong>"下一个"</strong> 继续，全部完成后点击 <strong>"提交答案"</strong> 查看得分和错题。</p>
+
+            <h3>📖 句子练习</h3>
+            <p>系统随机抽取 <strong>3 个句子</strong>。你需要为句子中的每个汉字输入拼音。标点符号不参与计分，只作为提示。操作方式与词语练习相同。</p>
+
+            <h3>📄 文章练习</h3>
+            <p>系统随机抽取 <strong>一篇文章</strong>（约 100～200 字）。你需要为文中的所有汉字输入拼音。标点和空格不参与计分。文章模式下无需翻页，直接提交整篇文章的拼音。</p>
+
+            <h3>🔤 字母练习</h3>
+            <p>系统会随机生成 <strong>3 组字母</strong>，每组 10 个（共 30 个）。你需要输入对应的小写字母。输入一个字母后，光标<strong>自动跳转到下一个</strong>，无需按空格或回车。前两组完成后点击 <strong>"下一个"</strong>，最后一组点击 <strong>"提交答案"</strong>。</p>
+
+            <h3>🎮 通用操作指南</h3>
+            <ul>
+                <li><strong>输入</strong>：在输入框中键入拼音或字母。如果连接了物理键盘，可使用 <kbd>↑</kbd> <kbd>↓</kbd> 或 <kbd>空格</kbd> 在输入框间跳转，按 <kbd>Enter</kbd> 快速提交。</li>
+                <li><strong>得分</strong>：每次提交后会显示正确数和总分。得分 = (正确字数 / 总字数) × 100%。</li>
+                <li><strong>错题本</strong>：提交后如果有错误，可点击 <strong>"查看错题"</strong> 查看正确答案和你的输入。</li>
+                <li><strong>设置</strong>：右上角齿轮可开关手机虚拟键盘或背景音乐。</li>
+                <li><strong>PWA 支持</strong>：添加到主屏幕后，可离线使用，全屏无干扰。</li>
+            </ul>
+
+            <div class="highlight">
+                💡 <strong>小贴士</strong>：如果使用外接键盘，建议在设置中 <strong>关闭手机键盘</strong>，避免遮挡屏幕。
+            </div>
+
+            <button class="btn-close-tutorial" id="closeTutorialBtn">我知道了，开始练习！</button>
+        </div>
+    </div>
+
+    <!-- ===== 熟悉键盘弹窗（含初始指法指导） ===== -->
+    <div class="keyboard-practice-overlay" id="keyboardPracticeOverlay">
+        <div class="keyboard-practice-modal">
+            <h2>⌨️ 熟悉键盘</h2>
+            <p class="subtitle">按下外接键盘上的任意字母键或空格，看看应该用哪根手指</p>
+
+            <!-- 初始指法指导 -->
+            <div class="initial-guide">
+                ✋ <strong>初始手指放置：</strong>将左右手食指分别放在 <strong>F</strong> 和 <strong>J</strong> 键上（键上有小凸起），其他手指依次放在相邻的基准键上。<br>
+                <span style="font-size:0.9em; color:#666;">左手小指→A，无名指→S，中指→D，食指→F；右手食指→J，中指→K，无名指→L，小指→；</span>
+            </div>
+
+            <div class="current-key" id="currentKeyDisplay">
+                按下按键试试
+                <span class="finger-hint" id="fingerHint"></span>
+            </div>
+
+            <!-- 键盘布局（QWERTY 三行 + 空格） -->
+            <div id="keyboardContainer">
+                <!-- 第一行 -->
+                <div class="keyboard-row" id="row1">
+                    <span class="key finger-little-left" data-key="q" data-finger="左手小指">Q</span>
+                    <span class="key finger-ring-left" data-key="w" data-finger="左手无名指">W</span>
+                    <span class="key finger-middle-left" data-key="e" data-finger="左手中指">E</span>
+                    <span class="key finger-index-left" data-key="r" data-finger="左手食指">R</span>
+                    <span class="key finger-index-left" data-key="t" data-finger="左手食指">T</span>
+                    <span class="key finger-index-right" data-key="y" data-finger="右手食指">Y</span>
+                    <span class="key finger-index-right" data-key="u" data-finger="右手食指">U</span>
+                    <span class="key finger-middle-right" data-key="i" data-finger="右手中指">I</span>
+                    <span class="key finger-ring-right" data-key="o" data-finger="右手无名指">O</span>
+                    <span class="key finger-little-right" data-key="p" data-finger="右手小指">P</span>
+                </div>
+                <!-- 第二行（基准行） -->
+                <div class="keyboard-row" id="row2">
+                    <span class="key finger-little-left" data-key="a" data-finger="左手小指">A</span>
+                    <span class="key finger-ring-left" data-key="s" data-finger="左手无名指">S</span>
+                    <span class="key finger-middle-left" data-key="d" data-finger="左手中指">D</span>
+                    <span class="key finger-index-left home-key" data-key="f" data-finger="左手食指">F</span>
+                    <span class="key finger-index-left" data-key="g" data-finger="左手食指">G</span>
+                    <span class="key finger-index-right" data-key="h" data-finger="右手食指">H</span>
+                    <span class="key finger-index-right home-key" data-key="j" data-finger="右手食指">J</span>
+                    <span class="key finger-middle-right" data-key="k" data-finger="右手中指">K</span>
+                    <span class="key finger-ring-right" data-key="l" data-finger="右手无名指">L</span>
+                </div>
+                <!-- 第三行 -->
+                <div class="keyboard-row" id="row3">
+                    <span class="key finger-little-left" data-key="z" data-finger="左手小指">Z</span>
+                    <span class="key finger-ring-left" data-key="x" data-finger="左手无名指">X</span>
+                    <span class="key finger-middle-left" data-key="c" data-finger="左手中指">C</span>
+                    <span class="key finger-index-left" data-key="v" data-finger="左手食指">V</span>
+                    <span class="key finger-index-left" data-key="b" data-finger="左手食指">B</span>
+                    <span class="key finger-index-right" data-key="n" data-finger="右手食指">N</span>
+                    <span class="key finger-index-right" data-key="m" data-finger="右手食指">M</span>
+                </div>
+                <!-- 空格键 -->
+                <div class="keyboard-row">
+                    <span class="key space-key finger-thumb" data-key=" " data-finger="大拇指（左右均可）">空格</span>
+                </div>
+            </div>
+
+            <!-- 图例 -->
+            <div class="finger-legend">
+                <span class="legend-item"><span class="color-box" style="background:#d5e8d0;"></span> 小指</span>
+                <span class="legend-item"><span class="color-box" style="background:#c9e4e8;"></span> 无名指</span>
+                <span class="legend-item"><span class="color-box" style="background:#fce4c8;"></span> 中指</span>
+                <span class="legend-item"><span class="color-box" style="background:#d5c8f0;"></span> 左手食指</span>
+                <span class="legend-item"><span class="color-box" style="background:#f0c8d5;"></span> 右手食指</span>
+                <span class="legend-item"><span class="color-box" style="background:#e8e8e8;"></span> 大拇指</span>
+                <span class="legend-item"><span class="color-box" style="background:transparent; border:2px dashed #d9534f; width:18px; height:18px;"></span> 基准键 (F/J)</span>
+            </div>
+
+            <button class="btn-close-practice" id="closePracticeBtn">关闭</button>
+        </div>
+    </div>
+
+    <!-- 得分弹窗 -->
+    <div class="overlay" id="scoreOverlay">
+        <div class="modal">
+            <h2>🏆 得分</h2>
+            <div class="score-number" id="scoreNum">0</div>
+            <div class="detail" id="scoreDetail">正确 0 / 0 字</div>
+            <button class="wrong-btn" id="viewWrongBtn" style="display:none;">📖 查看错题</button>
+            <div id="perfectMsg" style="display:none; font-size:20px; margin:8px 0;">🎉 全部正确！太棒了！</div>
+            <div class="btn-group-modal">
+                <button class="btn btn-primary" id="nextRoundBtn">➡️ 下一题</button>
+                <button class="btn btn-home" id="closeScoreBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 错题本 -->
+    <div class="wrong-overlay" id="wrongOverlay">
+        <div class="wrong-modal">
+            <h3>📕 错题本</h3>
+            <div id="wrongList"></div>
+            <button class="btn btn-home" style="width:100%; margin-top:16px;" id="closeWrongBtn">关闭</button>
+        </div>
+    </div>
+
+    <!-- ===== 背景音乐 ===== -->
+    <audio id="bgm" loop preload="auto">
+        <source src="bgm.mp3" type="audio/mpeg">
+        您的浏览器不支持 audio 标签。
+    </audio>
+
+    <!-- ===== JavaScript（按依赖顺序加载） ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/keyboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+/* ===== 全局样式（第一版：蓝白风格） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #e8f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+}
+.container {
+    max-width: 500px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 20px 16px 30px;
+    position: relative;
+    min-height: 80vh;
+}
+
+/* 开始界面 */
+#startPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    position: relative;
+}
+#startPage h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+#startPage p {
+    font-size: 16px;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+}
+.start-btn {
+    width: 80%;
+    padding: 18px 0;
+    margin: 10px 0;
+    border: none;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    background: #7fb3d5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+.start-btn:active { transform: scale(0.95); }
+.start-btn.words { background: #5bc0de; }
+.start-btn.sentences { background: #5cb85c; }
+.start-btn.articles { background: #f0ad4e; }
+.start-btn.letters { background: #b39ddb; }
+.start-btn.tutorial { background: #ffb74d; color: #333; }
+
+/* 左上角按钮（熟悉键盘） */
+.keyboard-practice-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: none;
+    border: 2px solid #7f8c8d;
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #7f8c8d;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.7);
+}
+.keyboard-practice-btn:hover {
+    background: #e8f4f8;
+    border-color: #4a90d9;
+    color: #4a90d9;
+}
+.keyboard-practice-btn:active { transform: scale(0.95); }
+
+/* 设置按钮（右上角齿轮） */
+.settings-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #7f8c8d;
+    transition: transform 0.2s;
+    padding: 4px 8px;
+    line-height: 1;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+.settings-btn:hover { transform: rotate(60deg); }
+.settings-btn:active { transform: scale(0.9); }
+
+#gamePage .settings-btn {
+    font-size: 24px;
+    color: #4a90d9;
+}
+
+#gamePage {
+    display: none;
+    flex-direction: column;
+    position: relative;
+    padding-top: 8px;
+}
+
+/* 设置弹窗 */
+.settings-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.settings-overlay.active { display: flex; }
+.settings-modal {
+    background: white;
+    border-radius: 28px;
+    padding: 30px 24px 24px;
+    max-width: 340px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.settings-modal h2 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+.settings-modal .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+.settings-modal .btn-group .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.settings-modal .btn-group .btn:active { transform: scale(0.96); }
+.settings-modal .btn-group .btn-on { background: #5cb85c; }
+.settings-modal .btn-group .btn-off { background: #d9534f; }
+.settings-modal .btn-group .btn-music-on { background: #5bc0de; }
+.settings-modal .btn-group .btn-music-off { background: #95a5a6; }
+.settings-modal .btn-close {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* 教程弹窗 */
+.tutorial-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+.tutorial-overlay.active { display: flex; }
+.tutorial-modal {
+    background: white;
+    border-radius: 28px;
+    padding: 30px 24px 24px;
+    max-width: 420px;
+    width: 92%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+.tutorial-modal h2 {
+    font-size: 26px;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.tutorial-modal h3 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin: 16px 0 8px 0;
+    border-bottom: 2px solid #e8f4f8;
+    padding-bottom: 4px;
+}
+.tutorial-modal p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+.tutorial-modal ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+.tutorial-modal ul li {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 4px;
+}
+.tutorial-modal .highlight {
+    background: #f0f7ff;
+    border-left: 4px solid #4a90d9;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+.tutorial-modal .btn-close-tutorial {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+    transition: background 0.2s;
+}
+.tutorial-modal .btn-close-tutorial:hover { background: #7f8c8d; }
+
+/* ===== 熟悉键盘弹窗（含初始指法指导） ===== */
+.keyboard-practice-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 4000;
+}
+.keyboard-practice-overlay.active { display: flex; }
+.keyboard-practice-modal {
+    background: white;
+    border-radius: 28px;
+    padding: 24px 20px 30px;
+    max-width: 700px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    text-align: center;
+}
+.keyboard-practice-modal h2 {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+.keyboard-practice-modal .subtitle {
+    font-size: 15px;
+    color: #888;
+    margin-bottom: 10px;
+}
+.keyboard-practice-modal .current-key {
+    font-size: 30px;
+    font-weight: bold;
+    color: #4a90d9;
+    min-height: 70px;
+    margin-bottom: 6px;
+    padding: 8px;
+    background: #f5f8fa;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+.keyboard-practice-modal .current-key .finger-hint {
+    font-size: 20px;
+    color: #2c3e50;
+    display: block;
+}
+.keyboard-practice-modal .initial-guide {
+    background: #fff8e1;
+    border-left: 4px solid #ffb74d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 12px;
+    text-align: left;
+    line-height: 1.6;
+}
+.keyboard-practice-modal .initial-guide strong {
+    color: #d9534f;
+}
+.keyboard-practice-modal .keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+.keyboard-practice-modal .key {
+    min-width: 36px;
+    height: 44px;
+    border-radius: 6px;
+    border: 2px solid #ccc;
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.15s;
+    user-select: none;
+    padding: 0 6px;
+    flex-shrink: 0;
+    position: relative;
+}
+/* 手指颜色（柔和） */
+.key.finger-little-left { background: #d5e8d0; border-color: #8fb08a; }
+.key.finger-ring-left { background: #c9e4e8; border-color: #7fa8b0; }
+.key.finger-middle-left { background: #fce4c8; border-color: #e8b88a; }
+.key.finger-index-left { background: #d5c8f0; border-color: #a890d0; }
+.key.finger-index-right { background: #f0c8d5; border-color: #d08aa8; }
+.key.finger-middle-right { background: #fce4c8; border-color: #e8b88a; }
+.key.finger-ring-right { background: #c9e4e8; border-color: #7fa8b0; }
+.key.finger-little-right { background: #d5e8d0; border-color: #8fb08a; }
+.key.finger-thumb { background: #e8e8e8; border-color: #b0b0b0; }
+
+/* 高亮按键 */
+.key.highlight {
+    border-color: #4a90d9 !important;
+    background: #d4e4f7 !important;
+    color: #1a3a5a !important;
+    transform: scale(1.10);
+    box-shadow: 0 0 16px rgba(74,144,217,0.5);
+    z-index: 10;
+}
+/* 基准键（F和J）特殊标记：红色虚线边框 + 凸起标记 */
+.key.home-key {
+    border-color: #d9534f !important;
+    border-style: dashed;
+    border-width: 3px;
+    position: relative;
+}
+.key.home-key::after {
+    content: "凸起";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: #d9534f;
+    font-weight: bold;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.8);
+    padding: 0 4px;
+    border-radius: 3px;
+}
+.key.space-key {
+    min-width: 120px;
+}
+.key .finger-label {
+    position: absolute;
+    bottom: 2px;
+    font-size: 8px;
+    color: #666;
+    line-height: 1;
+    font-weight: 400;
+}
+/* 图例 */
+.finger-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    margin: 14px 0 10px 0;
+    padding: 10px;
+    background: #f5f8fa;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.finger-legend .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.finger-legend .color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.btn-close-practice {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background 0.2s;
+}
+.btn-close-practice:hover { background: #7f8c8d; }
+
+/* ===== 游戏界面样式 ===== */
+.mode-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4a90d9;
+    margin-bottom: 16px;
+    margin-top: 4px;
+}
+
+.char-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
+    background: #fafafa;
+    padding: 16px 10px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    min-height: 100px;
+}
+
+.char-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 64px;
+    min-height: 96px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.char-item.punct {
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+    min-height: 96px;
+    width: 40px;
+}
+.char-item.punct .char-label {
+    font-size: 28px;
+    color: #999;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+.char-item.space {
+    background: transparent;
+    box-shadow: none;
+    width: 20px;
+    min-height: 96px;
+}
+
+.char-label {
+    font-size: 26px;
+    font-weight: 600;
+    color: #4a90d9;
+    line-height: 1.3;
+    margin-bottom: 2px;
+    user-select: none;
+}
+.char-item.punct .char-label,
+.char-item.space .char-label {
+    font-size: 26px;
+    color: #999;
+    font-weight: 400;
+}
+
+/* 手指提示标签（字母练习专用） */
+.finger-tip {
+    font-size: 11px;
+    color: #888;
+    margin: 2px 0;
+    text-align: center;
+    line-height: 1.2;
+    height: 16px;
+    white-space: nowrap;
+}
+
+.char-input {
+    width: 56px;
+    height: 38px;
+    font-size: 18px;
+    text-align: center;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background: #fefefe;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: inherit;
+    color: #2c3e50;
+}
+.char-input:focus {
+    border-color: #4a90d9;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+.char-input.correct {
+    border-color: #5cb85c;
+    background: #d4edda;
+}
+.char-input.wrong {
+    border-color: #d9534f;
+    background: #f8d7da;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    background: #7fb3d5;
+    cursor: pointer;
+    flex: 1 0 auto;
+    min-width: 70px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary { background: #5bc0de; }
+.btn-success { background: #5cb85c; }
+.btn-warning { background: #f0ad4e; }
+.btn-danger { background: #d9534f; }
+.btn-orange { background: #e67e22; }
+.btn-home { background: #95a5a6; }
+
+/* 弹窗（得分/错题） */
+.overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index:999; }
+.overlay.active { display: flex; }
+.modal {
+    background: white;
+    border-radius: 28px;
+    padding: 32px 24px 24px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.modal h2 { font-size: 28px; color: #2c3e50; margin-bottom: 8px; }
+.modal .score-number { font-size: 48px; font-weight: bold; color: #5cb85c; }
+.modal .score-number.low { color: #d9534f; }
+.modal .detail { font-size: 16px; color: #555; margin: 8px 0 16px; }
+.modal .wrong-btn {
+    background: #f0ad4e;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+.modal .btn-group-modal { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.modal .btn-group-modal .btn { flex:1; min-width:80px; }
+
+.wrong-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index:1000; }
+.wrong-overlay.active { display: flex; }
+.wrong-modal {
+    background: white;
+    border-radius: 28px;
+    padding: 24px 20px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.wrong-modal h3 { color: #c0392b; margin-bottom: 12px; }
+.wrong-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+}
+.wrong-item .ch { font-weight: bold; font-size: 20px; color: #2c3e50; }
+.wrong-item .correct { color: #5cb85c; }
+.wrong-item .user { color: #d9534f; }
+#perfectMsg { color: #5cb85c !important; }
+
+/* 横屏优化 */
+@media (orientation: landscape) and (max-height: 600px) {
+    .container { max-width: 90%; padding: 10px 16px; }
+    .char-item { width: 54px; min-height: 74px; }
+    .char-item.punct { width: 32px; min-height: 74px; }
+    .char-item.space { width: 14px; min-height: 74px; }
+    .char-label { font-size: 22px; }
+    .char-input { width: 48px; height: 32px; font-size: 16px; }
+    .char-grid { padding: 10px 8px; gap: 4px 6px; }
+    .btn { font-size: 13px; padding: 6px 12px; min-width: 60px; }
+    .mode-title { font-size: 16px; margin-bottom: 10px; }
+    #gamePage .settings-btn { font-size: 20px; top: 6px; right: 6px; }
+    .finger-tip { font-size: 9px; height: 14px; }
+    .keyboard-practice-btn { font-size: 14px; padding: 4px 10px; top: 6px; left: 6px; }
+    .keyboard-practice-modal .key { min-width: 28px; height: 36px; font-size: 14px; }
+    .keyboard-practice-modal .key.space-key { min-width: 80px; }
+    .keyboard-practice-modal .key .finger-label { font-size: 7px; }
+    .finger-legend { font-size: 12px; gap: 8px 12px; }
+    .keyboard-practice-modal .initial-guide { font-size: 14px; padding: 6px 12px; }
+    .keyboard-practice-modal .current-key { font-size: 24px; min-height: 60px; }
+    .keyboard-practice-modal .current-key .finger-hint { font-size: 16px; }
+}
+@media (max-width: 480px) {
+    .char-item { width: 52px; min-height: 84px; padding: 2px 1px; }
+    .char-item.punct { width: 32px; min-height: 84px; }
+    .char-item.space { width: 14px; min-height: 84px; }
+    .char-label { font-size: 22px; }
+    .char-item.punct .char-label, .char-item.space .char-label { font-size: 22px; }
+    .char-input { width: 46px; height: 34px; font-size: 16px; }
+    .btn { font-size: 13px; padding: 8px 12px; min-width: 60px; }
+    .start-btn { font-size: 18px; padding: 14px 0; }
+    .modal .score-number { font-size: 38px; }
+    #gamePage .settings-btn { font-size: 20px; top: 6px; right: 6px; }
+    .finger-tip { font-size: 9px; height: 14px; }
+    .keyboard-practice-btn { font-size: 13px; padding: 4px 8px; top: 6px; left: 6px; }
+    .keyboard-practice-modal .key { min-width: 26px; height: 34px; font-size: 13px; }
+    .keyboard-practice-modal .key.space-key { min-width: 60px; }
+    .keyboard-practice-modal .key .finger-label { font-size: 7px; }
+    .finger-legend { font-size: 11px; gap: 6px 10px; }
+    .finger-legend .color-box { width: 16px; height: 16px; }
+    .keyboard-practice-modal .initial-guide { font-size: 13px; padding: 6px 10px; }
+    .keyboard-practice-modal .current-key { font-size: 22px; min-height: 55px; }
+    .keyboard-practice-modal .current-key .finger-hint { font-size: 15px; }
+}
+@media (max-width: 380px) {
+    .char-item { width: 44px; min-height: 74px; }
+    .char-item.punct { width: 28px; min-height: 74px; }
+    .char-item.space { width: 12px; min-height: 74px; }
+    .char-label { font-size: 18px; }
+    .char-item.punct .char-label, .char-item.space .char-label { font-size: 18px; }
+    .char-input { width: 40px; height: 30px; font-size: 14px; }
+    .finger-tip { font-size: 8px; height: 12px; }
+    .keyboard-practice-modal .key { min-width: 22px; height: 30px; font-size: 11px; }
+    .keyboard-practice-modal .key.space-key { min-width: 50px; }
+    .keyboard-practice-modal .key .finger-label { font-size: 6px; }
+    .keyboard-practice-modal .initial-guide { font-size: 12px; padding: 4px 8px; }
+    .keyboard-practice-modal .current-key { font-size: 18px; min-height: 50px; }
+    .keyboard-practice-modal .current-key .finger-hint { font-size: 14px; }
+}
